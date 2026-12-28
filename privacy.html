@@ -27,7 +27,7 @@
 
 <h1>Privacy Policy for JotSpace (iOS)</h1>
 
-<p><strong>Last updated:</strong> December 23, 2026</p>
+<p><strong>Last updated:</strong> December 28, 2026</p>
 
 <p>This Privacy Policy describes what happens to Your information when You use the JotSpace app for iPhone and iPad (the "App"), and tells You about Your privacy rights.</p>
 
@@ -38,12 +38,13 @@
 <h2>Quick Summary</h2>
 
 <ul>
-	<li>JotSpace for iOS is <strong>free, with no account, no server of its own, no analytics, no ads, no tracking, and no purchases</strong>. Every feature works without signing in.</li>
+	<li>JotSpace for iOS is <strong>free, with no account, no analytics, no ads, no tracking, and no purchases</strong>. Every feature works without signing in. The Company's only server is the optional alert helper for Groups (Section 11), which never sees what You write.</li>
 	<li>The App contains Songbook, the Bible and its companion apps, Notes, Multiplayer Quiz, Interactive Forms, and Event Agenda. <strong>Your notes, highlights, bookmarks, setlists, forms, quizzes, agendas, journals, and preferences are stored on Your Device.</strong> The Company does not receive them.</li>
 	<li>Some content is downloaded when You ask for it: Songbook packs, Bible translations, commentary and story text, story pictures, and interlinear audio. These downloads come from free content servers. They carry no account and no device identifier.</li>
 	<li>Bible audio is streamed from the audio sources named in Section 3. The request reveals Your IP address to the server that sends the audio, as any download does.</li>
 	<li>Google Drive backup is <strong>optional</strong>. A backup is written only to <strong>Your own</strong> Google Drive. Google tokens stay in the Keychain. The Company does not receive, store, or read the backup.</li>
-	<li>Live features (Songbook live sessions, Multiplayer Quiz, Interactive Forms, and Reading Plan groups) are <strong>optional</strong>. The host runs a worker on the host's <strong>own</strong> Cloudflare account, and participants connect directly to that worker. The Company runs none of it.</li>
+	<li>Groups (chats, groups, boards and prayer) and Reading Plan groups are <strong>optional</strong>. What You write is <strong>encrypted on Your Device</strong> and sent through free public message servers run by others, which cannot read it. The Company does not receive it. See Section 11.</li>
+	<li>Live features (Songbook live sessions, Multiplayer Quiz, and Interactive Forms) are <strong>optional</strong>. The host runs a worker on the host's <strong>own</strong> Cloudflare account, and participants connect directly to that worker. The Company runs none of it.</li>
 	<li>The camera is used only to scan a QR code, and the microphone only to record a voice note You ask for. Neither is sent anywhere by the App.</li>
 	<li>The developer does not collect Your Personal Data. This matches the "Data Not Collected" answer in the App Store privacy label.</li>
 	<li>You can delete Your data at any time with Start fresh, disconnect Google, delete the Google Drive backup, and remove the Cloudflare setup. See "Your Rights and Choices".</li>
@@ -183,14 +184,38 @@
 		<tr>
 			<td>YouTube video (optional)</td>
 			<td>A YouTube watch link</td>
-			<td>To open a reference video in the YouTube app or Your browser when You tap Video</td>
-			<td>Yes, to YouTube and Google when You open it: IP address, standard request data, and cookies under Google's policies.</td>
+			<td>To play a reference video in YouTube's own player inside the App when You tap Video, or to open it in the YouTube app or Your browser</td>
+			<td>Yes, to YouTube and Google when You tap Video: IP address, standard request data, and cookies under Google's policies.</td>
 		</tr>
 		<tr>
 			<td>App health diagnostics (optional)</td>
 			<td>App version, iOS version, Device name, database size, pack counts, saved item counts, connection statuses</td>
 			<td>To let You check the App and share a report if You choose</td>
 			<td>No, unless You tap Copy and send it. The network check contacts the Songbook server.</td>
+		</tr>
+		<tr>
+			<td>Groups messages and profile (optional)</td>
+			<td>Your Groups name, emoji and photo, chats, group posts, comments, reactions, prayer requests, updates, read receipts and typing signals</td>
+			<td>To deliver what You send to the friends and groups You choose</td>
+			<td>Yes, encrypted on Your Device, to free public message servers run by others. They see encrypted data, its time and size, Your IP address and a public key that identifies Your Groups ID, but cannot read the content. The Company does not receive it.</td>
+		</tr>
+		<tr>
+			<td>Reading Plan groups (optional)</td>
+			<td>Your name in the group, the plan, and the days You mark read</td>
+			<td>To show the group's progress</td>
+			<td>Yes, encrypted with a key made from the group's code, through the same message servers. Groups made before version 1.3 that have not moved still use the host's own Cloudflare worker (Section 6).</td>
+		</tr>
+		<tr>
+			<td>Instant alerts (optional, off by default)</td>
+			<td>Your Device's push token and the public keys of Your Groups ID and groups</td>
+			<td>To wake Your Device when a message arrives</td>
+			<td>Yes, to the Company's alert helper and to Apple's push service. Each wake-up is sealed; the helper never sees message text, names, or which chat it is about.</td>
+		</tr>
+		<tr>
+			<td>Link previews (optional)</td>
+			<td>The first link in a message You send</td>
+			<td>To show a title and picture with the link</td>
+			<td>Yes, Your Device fetches the linked page, which sees Your IP address. People who receive the message do not contact the site. You can turn this off in Groups settings.</td>
 		</tr>
 	</tbody>
 </table>
@@ -206,7 +231,7 @@
 	<li><strong>Local databases.</strong> Songbook packs, bookmarks, setlists, notes, Bible highlights and notes, journals, reading plans, sermon notes, and the data of the quiz, forms, and agenda apps are stored in SQLite databases in the App's Application Support folder on Your Device.</li>
 	<li><strong>Voice notes.</strong> A voice note is saved as an audio file in the App's Application Support folder on Your Device. It is not included in a backup.</li>
 	<li><strong>Preferences.</strong> Theme, accent, wallpaper, reader text sizes, language and font choices, reminder settings, and similar settings are stored in the App's settings on Your Device.</li>
-	<li><strong>Keychain.</strong> The Google access and refresh tokens, the Cloudflare API token, and the keys that prove You host a live room (quiz host keys, form owner keys, reading group host keys) are stored in the Keychain with the accessibility level after first unlock, this device only. They are not synced to iCloud Keychain and are not in the App's databases or settings.</li>
+	<li><strong>Keychain.</strong> The Google access and refresh tokens, the Cloudflare API token, and the keys that prove You host a live room (quiz host keys, form owner keys, reading group host keys), and Your Groups ID (a private key) and group keys are stored in the Keychain with the accessibility level after first unlock, this device only. They are not synced to iCloud Keychain and are not in the App's databases or settings.</li>
 	<li><strong>Protection.</strong> The App's local data is protected by iOS file protection. The local databases and the exported backup are not separately encrypted by JotSpace. Treat a backup file as sensitive: it can contain Your notes and, when one is saved, the Cloudflare token.</li>
 	<li><strong>Apple device backups.</strong> If You use iCloud Backup or a computer backup, Apple may include the App's data in Your device backup. That backup is controlled by You and Apple, not by the Company.</li>
 </ul>
@@ -254,7 +279,7 @@
 	<li><strong>Notes.</strong> Notes, folders, tags, templates, and the trash are stored on Your Device. Searching uses a local index.</li>
 	<li><strong>Voice notes.</strong> The App asks for microphone access only when You tap to record. The recording is saved on Your Device, and nothing is sent anywhere. If You decline, everything else keeps working.</li>
 	<li><strong>Locked notes.</strong> A note lock uses Face ID, Touch ID, or Your device passcode through the iOS LocalAuthentication system. The App receives only success or failure. Biometric data stays on the Device.</li>
-	<li><strong>Reminders.</strong> If You allow notifications, the App schedules local notifications on Your Device for note reminders, Event Agenda items, Reading Plan reminders, and prayer journal reminders. Nothing is sent to a server to deliver them. The App uses no push notification service.</li>
+	<li><strong>Reminders.</strong> If You allow notifications, the App schedules local notifications on Your Device for note reminders, Event Agenda items, Reading Plan reminders, and prayer journal reminders. Nothing is sent to a server to deliver them. The only push notifications are Groups instant alerts, when You turn them on (Section 11).</li>
 	<li><strong>Exports and sharing.</strong> When You export or share a note, an agenda, a quiz result, a form response file, or a verse image, the App hands the file or text to the iOS share sheet, and You choose where it goes. The Company receives nothing.</li>
 </ul>
 
@@ -287,7 +312,7 @@
 
 <h3>6. Optional Live Rooms on Your Own Cloudflare Account</h3>
 
-<p>Four features can run live: Songbook live sessions, Multiplayer Quiz, Interactive Forms, and Reading Plan groups. They all work the same way. A host runs the live worker on the host's own free Cloudflare account, and participants connect directly to that worker. The App has no server of its own for any of them. Joining needs no setup and no account.</p>
+<p>Three features can run live this way: Songbook live sessions, Multiplayer Quiz, and Interactive Forms (and Reading Plan groups made before version 1.3 that have not moved to Groups). They all work the same way. A host runs the live worker on the host's own free Cloudflare account, and participants connect directly to that worker. The App has no server of its own for any of them. Joining needs no setup and no account.</p>
 
 <ul>
 	<li><strong>Host setup.</strong> You create a Cloudflare API token in Your own Cloudflare account and paste it in Settings. The App saves it to the Keychain immediately and sends it only to <code>https://api.cloudflare.com/client/v4</code> over HTTPS with an Authorization: Bearer header. It is used to read Your account and workers.dev subdomain (and create a workers.dev subdomain if Your account has none), check an existing <code>jotspace-live</code> worker, upload the bundled <code>live-worker.js</code>, and enable the workers.dev route. The Company does not receive or log the token.</li>
@@ -310,11 +335,11 @@
 
 <h3>8. YouTube Reference Videos</h3>
 
-<p>Some songs have a YouTube reference link. The reader shows a Video button. The App itself does not load YouTube in the reader; tapping Video opens the watch page in the YouTube app (if installed) or Your browser.</p>
+<p>Some songs have a YouTube reference link, and You can add one to Your own songs. The reader shows a Video button. Nothing is sent to YouTube until You tap it. Tapping Video shows YouTube's official embedded player inside the reader; Open on YouTube opens the watch page in the YouTube app (if installed) or Your browser.</p>
 
 <ul>
-	<li>When You tap Video, the App opens <code>https://www.youtube.com/watch?v=&lt;id&gt;</code>. YouTube and Google receive Your IP address and standard request data (device, browser, and request headers) and may set cookies under their own policies.</li>
-	<li>The App uses no YouTube SDK, no API key, and no stream download. YouTube plays the video under its own terms.</li>
+	<li>When You tap Video, the App loads <code>https://www.youtube.com/embed/&lt;id&gt;</code> in the reader (or opens <code>https://www.youtube.com/watch?v=&lt;id&gt;</code> when You tap Open on YouTube). YouTube and Google receive Your IP address and standard request data (device, browser, and request headers) and may set cookies under their own policies.</li>
+	<li>The App uses no YouTube SDK, no API key, and no stream download. YouTube plays the video under its own terms, with its own controls and any ads it chooses to show. The video pauses when You leave the App.</li>
 </ul>
 
 <p>YouTube's handling of Your information is governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
@@ -333,13 +358,28 @@
 	<li>There is no crash-reporting SDK, no analytics SDK, and no usage counter.</li>
 </ul>
 
-<h3>11. No Analytics, No Tracking, No Ads, and No Purchases</h3>
+<h3>11. Groups and Reading Plan Groups</h3>
+
+<p>Groups lets You message friends and take part in groups. Reading Plan groups let people read a plan together. Both are optional and need no account.</p>
+
+<ul>
+	<li><strong>Your Groups ID.</strong> When You set up Groups, the App makes a private key on Your Device. It stays in the Keychain. It is included in a backup only if You set a backup passphrase, and then it is sealed with that passphrase.</li>
+	<li><strong>Encryption and message servers.</strong> Messages, posts, comments, reactions, Your profile name, emoji and photo, read receipts and typing signals are encrypted on Your Device before they leave it, and sent through free public message servers run by others (by default <code>relay.damus.io</code>, <code>nos.lol</code>, <code>relay.primal.net</code> and <code>offchain.pub</code>). The Company does not run these servers and has no agreement with them. They can see encrypted data, when it was sent, its size, Your IP address, and the public key of Your Groups ID or of the group, but they cannot read the content. They keep data under their own policies, and may keep it after You delete it in the App.</li>
+	<li><strong>Who can read what.</strong> Friends You accept can read the messages You send them. Members of a group can read what is posted in it, and its hosts can remove posts and people. Disappearing messages are removed from the phones in the chat when their time is up.</li>
+	<li><strong>Reading Plan groups.</strong> Your name in the group, the plan and the days You mark read are encrypted with a key made from the group's code and sent through the same message servers. Anyone with the code can read them, and when the host keeps progress private, only the host can read Yours.</li>
+	<li><strong>Link previews.</strong> When You send a link, Your Device fetches the page to show its title and picture with the message, so that site sees Your IP address. You can turn link previews off in Groups settings.</li>
+	<li><strong>Instant alerts.</strong> Off by default. When You turn them on, the App sends Your Device's push token and the public keys of Your Groups ID and groups to the Company's alert helper, a small server that wakes Your Device through Apple's push service when a message arrives. Each wake-up is sealed: the helper never sees message text, names, or which chat or group it is about. The helper keeps only the push tokens, the keys it watches, and when each device signed up. Turning instant alerts off, Delete my Groups ID, or Start fresh removes Your device from the helper.</li>
+	<li><strong>Safety.</strong> You can report a message, post, or person to the group's hosts, and also to the Company by email. An email report contains the reason, the scrambled fingerprints (SHA-256 hashes) of what You report, and anything You choose to write. To act on reports, the Company publishes a list of hidden people and posts at <code>https://jotspace.github.io/moderation/groups-hidden.json</code>. It holds only those fingerprints, never names or text. Your Device downloads it from time to time from GitHub, which sees standard request data such as Your IP address.</li>
+	<li><strong>Deleting.</strong> Delete my Groups ID leaves Your groups and erases Your ID, group keys and messages from Your Device. It cannot delete what You already sent: copies on other people's devices and on the message servers may remain.</li>
+</ul>
+
+<h3>12. No Analytics, No Tracking, No Ads, and No Purchases</h3>
 
 <ul>
 	<li>There is no analytics SDK or script, no advertising, no tracking across apps or websites, and no App Tracking Transparency prompt.</li>
 	<li>There is no advertising identifier (IDFA) or device fingerprint.</li>
 	<li>There are no in-app purchases, subscriptions, or paywall. Nothing is gated behind payment.</li>
-	<li>There are no third-party SDKs. The only network destinations are those named in this policy: the content servers in Section 2, the audio and photo sources in Section 3, Google (when You use Google Drive backup or tap Video), Cloudflare (when You deploy or host a live room), and Your host's worker (when You join a live room).</li>
+	<li>There are no third-party SDKs. The only network destinations are those named in this policy: the content servers in Section 2, the audio and photo sources in Section 3, Google (when You use Google Drive backup or tap Video), Cloudflare (when You deploy or host a live room), Your host's worker (when You join a live room), and, when You use Groups or Reading Plan groups, the message servers, the alert helper, Apple's push service, GitHub (for the moderation list) and the sites You link to (Section 11).</li>
 </ul>
 
 <h2>Sharing and Disclosure of Personal Data</h2>
@@ -349,13 +389,18 @@
 <h3>With Service Providers</h3>
 
 <ul>
-	<li><strong>Google LLC.</strong> Receives OAuth and Google Drive API requests when You connect Google Drive backup, and serves the YouTube watch page when You tap Video. Google acts under its own terms and privacy policies.</li>
+	<li><strong>Google LLC.</strong> Receives OAuth and Google Drive API requests when You connect Google Drive backup, and serves the YouTube player and watch page when You tap Video. Google acts under its own terms and privacy policies.</li>
 	<li><strong>Cloudflare, Inc.</strong> Hosts the content servers (<code>jotly-*.pages.dev</code> and <code>jotspace.ca</code>) and receives standard request logs. It receives API requests when You deploy Your live worker with Your own token. It runs the host's live worker when You host or join a live room.</li>
 	<li><strong>Audio and photo sources.</strong> openbible.com, the Bible Brain audio service, and Wikimedia each receive the request needed to send You the audio or photo, including Your IP address, under their own policies.</li>
+	<li><strong>Message servers.</strong> Free public servers run by others carry Groups and Reading Plan group data, encrypted so they cannot read it (Section 11). They act under their own terms.</li>
+	<li><strong>The alert helper and Apple.</strong> If You turn on instant alerts, the Company's alert helper, hosted on Oracle Cloud, receives Your push token and the public keys it watches, and Apple's push service delivers the wake-up. Neither sees what You write.</li>
+	<li><strong>GitHub.</strong> Hosts the moderation list Your Device downloads when You use Groups, and this policy.</li>
 	<li><strong>Your host.</strong> When You join a live room, the host's Cloudflare worker receives the name You type, Your random member or device ID, and the answers, responses, or progress that the room is for, and the host controls the room.</li>
 </ul>
 
 <h3>With Other Users</h3>
+
+<p>In Groups, Your profile and what You send are visible to the friends and group members You send them to. In a Reading Plan group, Your name and the days You read are visible to the members, or only to the host when the host keeps progress private.</p>
 
 <p>When You join a live room, the name You type and what You share in that room are visible to the host and, depending on the room, to the other participants. When You host, the code, QR code, and join link let others in, and the room shows the names of the people who join.</p>
 
@@ -369,7 +414,7 @@
 
 <h2>International Transfers</h2>
 
-<p>Google, Cloudflare, and the other providers named above process data on servers around the world, and a request may be served from a data centre outside Your country. Where required by applicable law, they rely on appropriate safeguards such as standard contractual clauses. Your Google Drive backup stays in Your own Google account. Your saved data stays on Your Device.</p>
+<p>Google, Cloudflare, the message servers, and the other providers named above process data on servers around the world, and a request may be served from a data centre outside Your country. Where required by applicable law, they rely on appropriate safeguards such as standard contractual clauses. Your Google Drive backup stays in Your own Google account. Your saved data stays on Your Device.</p>
 
 <h2>Data Retention</h2>
 
@@ -380,6 +425,8 @@
 	<li><strong>Google tokens.</strong> Kept in the Keychain until You use Disconnect Google, Start fresh, or delete the App.</li>
 	<li><strong>Cloudflare token.</strong> Kept in the Keychain until You use Remove setup, Start fresh, or delete the App. The worker stays in Your Cloudflare account until You delete it there.</li>
 	<li><strong>Room keys.</strong> Kept in the Keychain until You leave or delete the room, use Start fresh, or delete the App.</li>
+	<li><strong>Groups.</strong> Your Groups ID, group keys and messages are kept on Your Device until You delete them, use Delete my Groups ID or Start fresh, or delete the App. Groups settings can keep chat history for one year or 90 days instead. Message servers keep the encrypted data under their own policies.</li>
+	<li><strong>Alert helper.</strong> Your push token is kept until You turn instant alerts off, use Delete my Groups ID or Start fresh, or Apple reports the token is no longer valid.</li>
 	<li><strong>Bible audio links.</strong> Kept on Your Device for up to three days.</li>
 	<li><strong>Songbook key records.</strong> Expire within about 90 days. Standard Cloudflare request logs are kept for a short window under Cloudflare's terms.</li>
 	<li><strong>Live room data.</strong> Kept by the host's own Cloudflare worker for as long as the host keeps it, under the host's control. The App does not copy room data to the Company.</li>
@@ -392,6 +439,7 @@
 <ul>
 	<li><strong>Access and export.</strong> Settings, then Data &amp; backup, then Export backup writes a JSON file to the location You choose in Files. Notes and agendas can also be exported one at a time.</li>
 	<li><strong>Delete local data.</strong> Settings, then Data &amp; backup, then Start fresh erases downloaded packs, saved data in every app, settings, room keys, and connected accounts from the Device. It does not delete Your Google Drive backup or Your Cloudflare worker.</li>
+	<li><strong>Delete Your Groups ID.</strong> Groups, then settings, then Delete my Groups ID erases Your ID, group keys and messages from the Device and removes it from the alert helper. Copies already sent to others and to the message servers may remain.</li>
 	<li><strong>Permissions.</strong> You can turn camera, microphone, and notification access on or off at any time in iOS Settings. The App keeps working without them.</li>
 	<li><strong>Disconnect Google.</strong> Settings, then Accounts &amp; sharing, then Disconnect Google removes the Google tokens and profile from the Device. Delete Drive backup removes the backup file from Your Drive. You can also revoke the App's access in Your Google Account permissions.</li>
 	<li><strong>Remove Cloudflare.</strong> Settings, then Accounts &amp; sharing, then Remove setup deletes the Cloudflare token and deploy details from the Device. To delete the worker and its data, use the Cloudflare dashboard.</li>
@@ -411,6 +459,7 @@
 <ul>
 	<li>All network requests use HTTPS (and WSS for live rooms).</li>
 	<li>Tokens and room keys are stored in the Keychain with the accessibility level after first unlock, this device only.</li>
+	<li>Groups and Reading Plan group data is encrypted end to end on Your Device with standard published methods before it reaches a message server.</li>
 	<li>Local data is protected by iOS file protection.</li>
 	<li>Face ID and Touch ID checks use LocalAuthentication; biometric data never leaves the Device.</li>
 	<li>No method of transmission over the Internet or method of electronic storage is completely secure. The App protects data in transit and the tokens on the Device, but it cannot guarantee absolute security.</li>
@@ -418,7 +467,7 @@
 
 <h2>Cookies</h2>
 
-<p>The App itself sets no cookies. When You tap Video, YouTube opens in the YouTube app or Your browser, and YouTube and Google may set cookies under their own policies.</p>
+<p>The App itself sets no cookies. When You tap Video, YouTube's player loads in the reader (or YouTube opens in the YouTube app or Your browser), and YouTube and Google may set cookies under their own policies.</p>
 
 <h2>Links to Other Websites</h2>
 
