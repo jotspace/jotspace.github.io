@@ -43,11 +43,11 @@
 	<li>Some content is downloaded when You ask for it: Songbook packs, Bible translations, commentary and story text, story pictures, and interlinear audio. These downloads come from free content servers. They carry no account and no device identifier.</li>
 	<li>Bible audio is streamed from the audio sources named in Section 3. The request reveals Your IP address to the server that sends the audio, as any download does.</li>
 	<li>Google Drive backup is <strong>optional</strong>. A backup is written only to <strong>Your own</strong> Google Drive. Google tokens stay in the Keychain. The Company does not receive, store, or read the backup.</li>
-	<li>Groups (chats, groups, boards and prayer), Reading Plan groups, and forms made in version 1.3 or later are <strong>optional</strong>. What You write is <strong>encrypted on Your Device</strong> and sent through free public message servers run by others, which cannot read it. The Company does not receive it. See Section 11.</li>
-	<li>Live features (Songbook live sessions, Multiplayer Quiz, and Interactive Forms made before version 1.3) are <strong>optional</strong>. The host runs a worker on the host's <strong>own</strong> Cloudflare account, and participants connect directly to that worker. The Company runs none of it.</li>
+	<li>Groups (chats, groups, boards and prayer), Reading Plan groups, and live sessions, quizzes, forms and locked song packs made in version 1.3 or later are <strong>optional</strong>. What You write is <strong>encrypted on Your Device</strong> and sent through free public message servers run by others, which cannot read it. The Company does not receive it. See Section 11.</li>
+	<li>Live features (Songbook live sessions, Multiplayer Quiz, and Interactive Forms) are <strong>optional</strong>. From version 1.3 they need no account and no setup: they use the same free public message servers, which see only encrypted data. Joining or filling something another person hosts on the JotSpace website connects to that host's own worker. The Company runs none of it. See Section 6.</li>
 	<li>The camera is used only to scan a QR code, and the microphone only to record a voice note You ask for. Neither is sent anywhere by the App.</li>
 	<li>The developer does not collect Your Personal Data. This matches the "Data Not Collected" answer in the App Store privacy label.</li>
-	<li>You can delete Your data at any time with Start fresh, disconnect Google, delete the Google Drive backup, and remove the Cloudflare setup. See "Your Rights and Choices".</li>
+	<li>You can delete Your data at any time with Start fresh, disconnect Google, and delete the Google Drive backup. See "Your Rights and Choices".</li>
 </ul>
 
 <h2>Interpretation and Definitions</h2>
@@ -111,9 +111,9 @@
 		</tr>
 		<tr>
 			<td>Local backup file (optional)</td>
-			<td>Everything in "Your saved data" except voice recordings, and the saved Cloudflare token if one exists</td>
+			<td>Everything in "Your saved data" except voice recordings</td>
 			<td>To restore data on another device or after a reinstall</td>
-			<td>Yes, to the location You choose in Files or Google Drive. It is plain JSON, not encrypted by JotSpace. It includes the responses saved for forms You made, which are other people's names and answers. It never includes downloaded packs, Google tokens, or quiz room keys. The keys of forms You made or filled in version 1.3 or later are included only if You set a Groups backup passphrase, and then they are sealed with that passphrase.</td>
+			<td>Yes, to the location You choose in Files or Google Drive. It is plain JSON, not encrypted by JotSpace. It includes the responses saved for forms You made, which are other people's names and answers. It never includes downloaded packs, Google tokens, quiz room keys, or a Cloudflare token. The keys of Your locked song packs are included only if You set a passphrase for them, and then they are sealed with that passphrase; without one they are left out. The keys of forms You made or filled in version 1.3 or later are included only if You set a Groups backup passphrase, and then they are sealed with that passphrase.</td>
 		</tr>
 		<tr>
 			<td>Google Drive backup (optional)</td>
@@ -128,22 +128,16 @@
 			<td>Yes, to Google only. Never to the Company. Tokens are in the Keychain; the profile and expiry are in the App's settings.</td>
 		</tr>
 		<tr>
-			<td>Cloudflare API token (optional)</td>
-			<td>The token You paste, plus the account ID, workers.dev subdomain, worker address, and worker version</td>
-			<td>To deploy the live worker to Your own Cloudflare account and find its address</td>
-			<td>Yes, to Cloudflare only when You deploy or redeploy. Never to the Company or to a room. The token is in the Keychain; deploy details are in the App's settings.</td>
-		</tr>
-		<tr>
 			<td>Live room details (optional)</td>
 			<td>The name You type, a random member or device ID, the room code, Your answers in a quiz, Your responses in a form, Your reading progress in a group, the song and block You follow in Songbook, and, on the host, a per-room host key</td>
 			<td>To host or join a live room and show who is in it</td>
-			<td>Yes, to the host's own Cloudflare worker over a WebSocket while You are in the room. Visible to the host and, depending on the room, to other participants. Never to the Company.</td>
+			<td>Yes. Rooms made in version 1.3 or later: encrypted, through the free public message servers (Section 11). A room another person hosts on the JotSpace website: to that host's own worker over a WebSocket while You are in the room (Section 6). Visible to the host and, depending on the room, to other participants. Never to the Company.</td>
 		</tr>
 		<tr>
 			<td>Locked song pack details (optional)</td>
-			<td>When You lock songs: half of the key that opens the pack (sealed with the passcode), the pack's status and the songs changed by each update, sealed so only phones that have the pack and its passcode can read them. The passcode itself never leaves Your Device. Packs locked before version 1.3 on a Cloudflare worker: the passcode You type, a random device ID, and the name You set in the App if the pack asks for names</td>
+			<td>When You lock songs: half of the key that opens the pack (sealed with the passcode), the pack's status and the songs changed by each update, sealed so only phones that have the pack and its passcode can read them. The passcode itself never leaves Your Device. When You open a pack locked before version 1.3 that someone sent You: the passcode You type, a random device ID, and the name You set in the App if the pack asks for names</td>
 			<td>To let only people with the file and passcode open the pack, and to let the owner update or withdraw it</td>
-			<td>Yes, encrypted, to free public message servers run by others, signed with a key that belongs to the pack owner's phone. Older packs: to the pack owner's own Cloudflare worker or Pages site. Never to the Company.</td>
+			<td>Yes, encrypted, to free public message servers run by others, signed with a key that belongs to the pack owner's phone. Older packs: to the pack owner's own Cloudflare worker or Pages site (Section 6). Never to the Company.</td>
 		</tr>
 		<tr>
 			<td>Camera (optional, QR scan)</td>
@@ -160,7 +154,7 @@
 		<tr>
 			<td>Face ID, Touch ID, or passcode (optional)</td>
 			<td>The result of the system check (success or failure)</td>
-			<td>To open a locked note and to reveal the saved Cloudflare token</td>
+			<td>To open a locked note</td>
 			<td>No. The check is done by iOS. The App never receives biometric data.</td>
 		</tr>
 		<tr>
@@ -203,13 +197,13 @@
 			<td>Reading Plan groups (optional)</td>
 			<td>Your name in the group, the plan, and the days You mark read</td>
 			<td>To show the group's progress</td>
-			<td>Yes, encrypted with a key made from the group's code, through the same message servers. Groups made before version 1.3 that have not moved still use the host's own Cloudflare worker (Section 6).</td>
+			<td>Yes, encrypted with a key made from the group's code, through the same message servers. A reading group hosted on the JotSpace website that has not moved still uses that host's own worker (Section 6).</td>
 		</tr>
 		<tr>
 			<td>Interactive Forms made in version 1.3 or later (optional)</td>
 			<td>The form You make (its questions and settings), and, when You fill a form, Your answers and, if the form asks for it, the name You type</td>
 			<td>To collect responses for the person who made the form</td>
-			<td>Yes, through the same message servers. The form is encrypted with a key made from its code, so anyone with the code can read the form. Your answers are encrypted again so only the form's creator can read them. The servers see encrypted data, its time and size, Your IP address and a random key made for that form. Forms made before version 1.3 still use the host's own Cloudflare worker (Section 6).</td>
+			<td>Yes, through the same message servers. The form is encrypted with a key made from its code, so anyone with the code can read the form. Your answers are encrypted again so only the form's creator can read them. The servers see encrypted data, its time and size, Your IP address and a random key made for that form. Filling a form from a JotSpace website link connects to that host's own worker, and forms You made before version 1.3 stay on Your phone, read only (Section 6).</td>
 		</tr>
 		<tr>
 			<td>Instant alerts (on by default, You can turn them off)</td>
@@ -237,8 +231,8 @@
 	<li><strong>Local databases.</strong> Songbook packs, bookmarks, setlists, notes, Bible highlights and notes, journals, reading plans, sermon notes, and the data of the quiz, forms, and agenda apps are stored in SQLite databases in the App's Application Support folder on Your Device.</li>
 	<li><strong>Voice notes.</strong> A voice note is saved as an audio file in the App's Application Support folder on Your Device. It is not included in a backup.</li>
 	<li><strong>Preferences.</strong> Theme, accent, wallpaper, reader text sizes, language and font choices, reminder settings, and similar settings are stored in the App's settings on Your Device.</li>
-	<li><strong>Keychain.</strong> The Google access and refresh tokens, the Cloudflare API token, and the keys that prove You host a live room (quiz host keys, form owner keys, reading group host keys), the keys of the forms You made or filled, and Your Groups ID (a private key) and group keys are stored in the Keychain with the accessibility level after first unlock, this device only. The App's alert extension can read only the Groups keys and the small alert lists it needs, not the other secrets. They are not synced to iCloud Keychain and are not in the App's databases or settings.</li>
-	<li><strong>Protection.</strong> The App's local data is protected by iOS file protection. The local databases and the exported backup are not separately encrypted by JotSpace. Treat a backup file as sensitive: it can contain Your notes and, when one is saved, the Cloudflare token.</li>
+	<li><strong>Keychain.</strong> The Google access and refresh tokens, the keys of Your locked song packs, the keys that prove You host a live room (quiz host keys, form owner keys, reading group host keys), the keys of the forms You made or filled, and Your Groups ID (a private key) and group keys are stored in the Keychain with the accessibility level after first unlock, this device only. The App's alert extension can read only the Groups keys and the small alert lists it needs, not the other secrets. They are not synced to iCloud Keychain and are not in the App's databases or settings.</li>
+	<li><strong>Protection.</strong> The App's local data is protected by iOS file protection. The local databases and the exported backup are not separately encrypted by JotSpace. Treat a backup file as sensitive: it can contain Your notes and other people's form responses. The App holds no Cloudflare token: on the first launch of version 1.3 it deleted, once, any Cloudflare token and deploy details saved by an earlier version.</li>
 	<li><strong>Apple device backups.</strong> If You use iCloud Backup or a computer backup, Apple may include the App's data in Your device backup. That backup is controlled by You and Apple, not by the Company.</li>
 </ul>
 
@@ -262,7 +256,7 @@
 	<li><strong>Song and Bible content.</strong> Songbook lyrics and chords, and Bible texts, are downloaded to Your Device and are provided for personal, devotional reading. They remain the property of their respective copyright owners. See Copyrights in the App.</li>
 </ul>
 
-<p>The App does not download code or scripts from the content servers. The only script it sends anywhere is the bundled live worker, and only when You deploy it (see Section 6).</p>
+<p>The App does not download code or scripts from the content servers, and it does not send code or scripts anywhere.</p>
 
 <h3>3. Bible Audio and Verse Photos</h3>
 
@@ -296,8 +290,8 @@
 <ul>
 	<li><strong>Sign-in.</strong> The App uses Google OAuth 2.0 Authorization Code with PKCE (S256) through the system browser session (ASWebAuthenticationSession). It requests the scopes <code>openid email profile</code> and <code>https://www.googleapis.com/auth/drive.file</code>. There is no Google SDK, no Firebase, no client secret, and no server of ours in the flow.</li>
 	<li><strong>What Google returns.</strong> Google returns an ID token (Google account ID, email, name, and profile picture URL), an access token, and a refresh token. The App stores the tokens in the Keychain and stores the profile, granted scopes, token expiry, and last backup time in its settings on Your Device. The App does not send any of this to the Company.</li>
-	<li><strong>Back up.</strong> The App creates or finds the folder <code>Apps/Jotly</code> in Your own Google Drive and uploads <code>jotspace_ios_backup.json</code>. That file contains Your saved data across the apps (see the table above), including the responses saved for forms You made (other people's names and answers), and the saved Cloudflare token when one exists. It never contains downloaded packs, voice recordings, Google tokens, or the keys that prove You host a quiz, a form made before version 1.3, or a reading group. The keys of forms made or filled in version 1.3 or later are included only if You set a Groups backup passphrase, sealed with that passphrase. It is plain JSON, not encrypted by JotSpace, so it is protected by Your Google account and Drive access. The Company does not receive, store, or read it.</li>
-	<li><strong>Restore.</strong> The App downloads that file from Your Drive and replaces the matching data on the Device, restores the Cloudflare token to the Keychain if the file has one, and, when it was sealed with Your Groups backup passphrase, restores the keys of Your forms to the Keychain. Installed packs are left in place.</li>
+	<li><strong>Back up.</strong> The App creates or finds the folder <code>Apps/Jotly</code> in Your own Google Drive and uploads <code>jotspace_ios_backup.json</code>. That file contains Your saved data across the apps (see the table above), including the responses saved for forms You made (other people's names and answers). The keys of Your locked song packs are sealed with a key made from Your Google account ID, so they open only when the same Google account restores them. It never contains downloaded packs, voice recordings, Google tokens, a Cloudflare token, or the keys that prove You host a quiz, a form made before version 1.3, or a reading group. The keys of forms made or filled in version 1.3 or later are included only if You set a Groups backup passphrase, sealed with that passphrase. It is plain JSON, not encrypted by JotSpace, so it is protected by Your Google account and Drive access. The Company does not receive, store, or read it.</li>
+	<li><strong>Restore.</strong> The App downloads that file from Your Drive and replaces the matching data on the Device, restores the keys of Your locked song packs to the Keychain when they open, and, when it was sealed with Your Groups backup passphrase, restores the keys of Your forms to the Keychain. A Cloudflare token in an older backup file is ignored and never reaches the Keychain. Installed packs are left in place.</li>
 	<li><strong>Delete.</strong> Delete Drive backup removes that file from Your Drive. Restore and Delete only look up the folder, so they never create empty folders. Upload creates the folder path when needed.</li>
 	<li><strong>Shared folder.</strong> The folder is shared with the web app only if the OAuth clients share a Google Cloud project. Google scopes <code>drive.file</code> visibility by project. When the iOS and web OAuth clients are in the same Google Cloud project, the App finds the web app's existing <code>Apps/Jotly</code> folder. A separate project would see a separate folder. If more than one matching folder exists, the App picks the oldest.</li>
 	<li><strong>Disconnect.</strong> Disconnect Google deletes the Google tokens and profile from the Device and stops the App's access. It does not delete the backup in Your Drive; use Delete Drive backup for that, or remove the App's access in Your Google Account permissions.</li>
@@ -316,26 +310,32 @@
 
 <p>JotSpace does not transfer Google user data to third parties for advertising, market research, or building user profiles. JotSpace does not allow humans to read Your Google user data, except (a) with Your explicit permission, (b) for security purposes such as investigating abuse, (c) to comply with applicable law, or (d) where the data has been aggregated and is used for internal operations in accordance with the Limited Use policy. JotSpace does not use Google user data to train, improve, or develop generalized AI or machine-learning models.</p>
 
-<h3>6. Optional Live Rooms on Your Own Cloudflare Account</h3>
+<h3>6. Live Rooms, Rooms Hosted by Others on the JotSpace Website, and Older Items</h3>
 
-<p>Three features can run live this way: Songbook live sessions, Multiplayer Quiz, and Interactive Forms made before version 1.3 (and Reading Plan groups made before version 1.3 that have not moved to Groups). Forms made in version 1.3 or later use the message servers instead (Section 11). They all work the same way. A host runs the live worker on the host's own free Cloudflare account, and participants connect directly to that worker. The App has no server of its own for any of them. Joining needs no setup and no account.</p>
+<p>Songbook live sessions, Multiplayer Quiz, Interactive Forms, Reading Plan groups, Groups, and locked song packs made in version 1.3 or later all use the free public message servers described in Section 11. Those servers see only encrypted data. Hosting needs no account, no Cloudflare API token, and no setup. The App has no Cloudflare setup, holds no Cloudflare token, and makes no calls to <code>api.cloudflare.com</code>. The App has no server of its own for any of these features.</p>
 
 <ul>
-	<li><strong>Host setup.</strong> You create a Cloudflare API token in Your own Cloudflare account and paste it in Settings. The App saves it to the Keychain immediately and sends it only to <code>https://api.cloudflare.com/client/v4</code> over HTTPS with an Authorization: Bearer header. It is used to read Your account and workers.dev subdomain (and create a workers.dev subdomain if Your account has none), check an existing <code>jotspace-live</code> worker, upload the bundled <code>live-worker.js</code>, and enable the workers.dev route. The Company does not receive or log the token.</li>
-	<li><strong>Where the setup lives.</strong> The worker address, account ID, subdomain, and worker version are stored in the App's settings on Your Device. The worker and its data live in Your own Cloudflare account; the Company does not receive them. Remove setup deletes the token and the deploy details from the Device. The worker stays in Your Cloudflare account until You delete it in the Cloudflare dashboard.</li>
-	<li><strong>Token reveal and copy.</strong> You can reveal the saved token after Face ID, Touch ID, or device passcode. The copy button writes the token to the clipboard on this device only (it is not shared with Your other devices) and the clipboard clears it after 2 minutes.</li>
-	<li><strong>Hosting.</strong> When You host, the App creates a short room code and a join link and shows them on screen, including as a QR code. The App keeps a per-room host key in the Keychain, and the room code and start time in its settings so You can rejoin. The host key authorizes host controls on Your worker and is never sent to the Company.</li>
-	<li><strong>Joining.</strong> A participant enters a code, opens a join link, or scans the host's QR code. The App opens a WebSocket to the host's worker and sends what that feature needs: the name You type, a random member or device ID, and, depending on the feature, the song and block You follow (Songbook), Your answers (Quiz), Your responses (Forms), or Your reading progress (Reading Plan groups). The worker sends back the room state. Cloudflare sees the connection (IP address and standard request data).</li>
+	<li><strong>Hosting.</strong> When You host, the App creates a short room code and a join link and shows them on screen, including as a QR code. The App keeps a per-room host key in the Keychain, and the room code and start time in its settings so You can rejoin. The host key is never sent to the Company.</li>
 	<li><strong>Who can see what.</strong> The host and, depending on the room, the other participants can see the name You type and what You share in that room. A form host sees the responses sent to that form. A quiz host sees quiz answers.</li>
-	<li><strong>What the App remembers.</strong> The App stores Your display name and member IDs in its settings so You do not retype them. Room keys that prove a seat or a host are in the Keychain. Session records on the host's worker are kept by the host's own Cloudflare account.</li>
+	<li><strong>What the App remembers.</strong> The App stores Your display name and member IDs in its settings so You do not retype them. Room keys that prove a seat or a host are in the Keychain.</li>
 	<li><strong>Camera and QR codes.</strong> The camera is used only when You tap a QR scan button. It reads a QR code on Your Device; the camera feed is not recorded, stored, or sent anywhere. You can always enter the code or paste the link by hand.</li>
 </ul>
 
-<p><strong>Locked song packs.</strong> From version 1.3, a locked pack needs no account. You send the pack file Yourself, for example with the share sheet. Half of its key, sealed with the passcode, and the pack's status and updates are encrypted on Your Device and sent through the free public message servers used by Groups (Section 11). The servers see encrypted data, its time and size, Your IP address and a public key that belongs to Your phone's packs, but cannot read the songs or the key. Phones that have the pack check those servers while Songbook is open. When You withdraw a pack, its key half is replaced with an empty one and phones remove its songs. Packs You made on Your own Cloudflare Pages site move to the message servers the next time Songbook opens with Your Cloudflare token saved; the site is published one last time with a pointer to the new home and without the key.</p>
+<p><strong>Rooms hosted by others on the JotSpace website.</strong> When You join or fill something another person hosts on the JotSpace website (a web form link, a web quiz, a web live session, or a reading group that has not moved to the message servers), the App connects to that host's own worker, which the host runs on the host's own Cloudflare account. Joining needs no setup and no account. A participant enters a code, opens a join link, or scans the host's QR code. The App opens a WebSocket to the host's worker and sends what that feature needs: the name You type, a random member or device ID, and, depending on the feature, the song and block You follow (Songbook), Your answers (Quiz), Your responses (Forms), or Your reading progress (Reading Plan groups). The worker sends back the room state. Cloudflare sees the connection (IP address and standard request data). Session records on the host's worker are kept by the host's own Cloudflare account, under the host's control.</p>
+
+<p><strong>Older items made on Your own Cloudflare account.</strong> Earlier versions of the App could deploy a live worker to Your own Cloudflare account with a token You saved. Version 1.3 removes that setup. On its first launch, version 1.3 deletes, once, any saved Cloudflare token and deploy details from the Device. The worker and its data stay in Your Cloudflare account until You delete them in the Cloudflare dashboard. Items made that way before version 1.3 now work as follows:</p>
+
+<ul>
+	<li><strong>Older forms.</strong> They open read only, with only the responses saved on Your phone. You can export them to CSV, copy one as an editable form, or remove it from Your phone. The App never changes or deletes them online.</li>
+	<li><strong>Older locked packs.</strong> They can no longer be updated, closed, given a new passcode, stopped or withdrawn from the App. Sending the file and its passcode still works, and the people who have the pack keep it.</li>
+	<li><strong>Older quizzes.</strong> A quiz still running on an older room ends.</li>
+</ul>
+
+<p><strong>Locked song packs.</strong> From version 1.3, a locked pack needs no account. You send the pack file Yourself, for example with the share sheet. Half of its key, sealed with the passcode, and the pack's status and updates are encrypted on Your Device and sent through the free public message servers used by Groups (Section 11). The servers see encrypted data, its time and size, Your IP address and a public key that belongs to Your phone's packs, but cannot read the songs or the key. Phones that have the pack check those servers while Songbook is open. When You withdraw a pack, its key half is replaced with an empty one and phones remove its songs.</p>
 
 <p><strong>Protected share.</strong> From version 1.3, a protected share puts the songs, encrypted with a key only the share code carries, on the same message servers for at most 24 hours. The receiver's phone says when it has them, and Your phone then replaces them with empty data. Older share codes still use the sender's own live worker.</p>
 
-<p><strong>Locked song packs made before version 1.3.</strong> For a pack locked on a Cloudflare worker, the key that opens it is stored on Your own Cloudflare worker, never on the Company's. When someone unlocks a pack You sent, their phone sends the passcode, a random device ID and the name they set in the App (if Your pack asks for names) to Your worker, so You can see how many phones and who unlocked it. The Company never receives any of it. When You stop sharing a pack, its key is deleted from Your worker. When You then remove the pack from the App, the App asks Your worker to delete the pack's record, including the list of devices and names that unlocked it.</p>
+<p><strong>Opening a locked pack made before version 1.3.</strong> For a pack locked before version 1.3, the key that opens it is stored on the pack owner's own Cloudflare worker or Pages site, never on the Company's. When You open such a pack that someone sent You, Your phone sends the passcode, a random device ID and the name You set in the App (if the pack asks for names) to the owner's worker, or reads the owner's Pages site. The Company never receives any of it.</p>
 
 <p>Cloudflare's handling of Your information is governed by the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
 
@@ -363,7 +363,7 @@
 <p>The App health screen runs a local checkup. It reads the local database and free disk space, counts installed packs and saved items, and checks the Songbook server with one request to <code>https://jotly-songbook.pages.dev/version.json</code> (5 second timeout) when You open the screen. Offline is reported as offline, not as a failure.</p>
 
 <ul>
-	<li>The diagnostics text includes the App version, iOS version, Device name, database size, pack counts, saved item counts, Google Drive connection status, and Cloudflare live setup status.</li>
+	<li>The diagnostics text includes the App version, iOS version, Device name, database size, pack counts, saved item counts, and Google Drive connection status.</li>
 	<li>The diagnostics stay in the App until You tap Copy, which places the text on the clipboard. The Company sees it only if You choose to send it.</li>
 	<li>There is no crash-reporting SDK, no analytics SDK, and no usage counter.</li>
 </ul>
@@ -378,6 +378,7 @@
 	<li><strong>Who can read what.</strong> Friends You accept can read the messages You send them. Members of a group can read what is posted in it, and its hosts can remove posts and people. Disappearing messages are removed from the phones in the chat when their time is up.</li>
 	<li><strong>Reading Plan groups.</strong> Your name in the group, the plan and the days You mark read are encrypted with a key made from the group's code and sent through the same message servers. Anyone with the code can read them, and when the host keeps progress private, only the host can read Yours.</li>
 	<li><strong>Interactive Forms.</strong> A form made in version 1.3 or later is sent through the same message servers, encrypted with a key made from the form's code. Anyone with the code, link or QR code can read the form. When You fill it, Your answers (and Your name, if the form asks for it) are encrypted again so that only the form's creator can read them, and sent with a random key made for that form on Your Device. The creator's Device keeps the responses it receives. A form's link cannot stop one person from sending many responses, and the creator cannot always tell them apart from real ones.</li>
+	<li><strong>Songbook live sessions and Multiplayer Quiz.</strong> A live session or quiz made in version 1.3 or later is sent through the same message servers. What the room carries is encrypted on Your Device, so the servers see only encrypted data. Hosting needs no account and no setup.</li>
 	<li><strong>Codes.</strong> A group, reading group or form code is a long random code, and it is the key: share it only with people who should see the form or group. The message servers see a value made from the code, so someone with a very large amount of computing power could in theory work out a code over a long time. What is encrypted only to a person (messages, form answers) stays protected even then.</li>
 	<li><strong>Link previews.</strong> When You send a link, Your Device fetches the page to show its title and picture with the message, so that site sees Your IP address. You can turn link previews off in Groups settings.</li>
 	<li><strong>Instant alerts.</strong> On by default once You use Groups; You can turn them off in Groups settings. While they are on, the App sends Your Device's push token and the public keys of Your Groups ID and groups to the Company's alert helper, a small server that wakes Your Device through Apple's push service when a message arrives. Reading Plan groups and forms You made with alerts on register their own keys the same way, and the Device of someone who joins Your reading group or fills Your form sends a sealed wake-up for You. Each wake-up is sealed: the helper never sees message text, names, answers, or which chat, group or form it is about. Because one push token is registered under all of these keys, the helper can tell that they belong to the same device; it does not know who You are. The helper keeps only the push tokens, the keys it watches, when each device signed up, and a count of the pushes each key and device received today (to limit floods). Turning instant alerts off, Delete my Groups ID, or Start fresh removes Your device from the helper.</li>
@@ -391,7 +392,7 @@
 	<li>There is no analytics SDK or script, no advertising, no tracking across apps or websites, and no App Tracking Transparency prompt.</li>
 	<li>There is no advertising identifier (IDFA) or device fingerprint.</li>
 	<li>There are no in-app purchases, subscriptions, or paywall. Nothing is gated behind payment.</li>
-	<li>There are no third-party SDKs. The only network destinations are those named in this policy: the content servers in Section 2, the audio and photo sources in Section 3, Google (when You use Google Drive backup or tap Video), Cloudflare (when You deploy or host a live room), Your host's worker (when You join a live room), and, when You use Groups, Reading Plan groups or forms made in version 1.3 or later, the message servers, the alert helper, Apple's push service, GitHub (for the moderation list) and the sites You link to (Section 11).</li>
+	<li>There are no third-party SDKs. The only network destinations are those named in this policy: the content servers in Section 2, the audio and photo sources in Section 3, Google (when You use Google Drive backup or tap Video), the host's own worker (when You join or fill something another person hosts on the JotSpace website, or open a locked pack made before version 1.3), and, when You use Groups, Reading Plan groups, live sessions, quizzes, forms or locked packs made in version 1.3 or later, the message servers, the alert helper, Apple's push service, GitHub (for the moderation list) and the sites You link to (Section 11).</li>
 </ul>
 
 <h2>Sharing and Disclosure of Personal Data</h2>
@@ -402,12 +403,12 @@
 
 <ul>
 	<li><strong>Google LLC.</strong> Receives OAuth and Google Drive API requests when You connect Google Drive backup, and serves the YouTube player and watch page when You tap Video. Google acts under its own terms and privacy policies.</li>
-	<li><strong>Cloudflare, Inc.</strong> Hosts the content servers (<code>jotly-*.pages.dev</code> and <code>jotspace.ca</code>) and receives standard request logs. It receives API requests when You deploy Your live worker with Your own token. It runs the host's live worker when You host or join a live room.</li>
+	<li><strong>Cloudflare, Inc.</strong> Hosts the content servers (<code>jotly-*.pages.dev</code> and <code>jotspace.ca</code>) and receives standard request logs. It also runs the host's own worker when You join or fill something another person hosts on the JotSpace website. The App makes no calls to the Cloudflare API.</li>
 	<li><strong>Audio and photo sources.</strong> openbible.com, the Bible Brain audio service, and Wikimedia each receive the request needed to send You the audio or photo, including Your IP address, under their own policies.</li>
-	<li><strong>Message servers.</strong> Free public servers run by others carry Groups, Reading Plan group and form data, encrypted so they cannot read it (Section 11). They act under their own terms.</li>
+	<li><strong>Message servers.</strong> Free public servers run by others carry Groups, Reading Plan group, live session, quiz, form and locked pack data, encrypted so they cannot read it (Section 11). They act under their own terms.</li>
 	<li><strong>The alert helper and Apple.</strong> While instant alerts are on, the Company's alert helper, hosted on Oracle Cloud, receives Your push token and the public keys it watches, and Apple's push service delivers the wake-up. Neither sees what You write or the answers to a form.</li>
 	<li><strong>GitHub.</strong> Hosts the moderation list Your Device downloads when You use Groups, and this policy.</li>
-	<li><strong>Your host.</strong> When You join a live room, the host's Cloudflare worker receives the name You type, Your random member or device ID, and the answers, responses, or progress that the room is for, and the host controls the room.</li>
+	<li><strong>Your host.</strong> When You join or fill something another person hosts on the JotSpace website, the host's own worker receives the name You type, Your random member or device ID, and the answers, responses, or progress that the room is for, and the host controls the room.</li>
 </ul>
 
 <h3>With Other Users</h3>
@@ -422,7 +423,7 @@
 
 <h3>Business Transfers</h3>
 
-<p>If the Company is involved in a merger, acquisition, or sale of assets, local data on Your Device is not affected, and Your Google and Cloudflare accounts stay Yours.</p>
+<p>If the Company is involved in a merger, acquisition, or sale of assets, local data on Your Device is not affected, and Your Google account stays Yours.</p>
 
 <h2>International Transfers</h2>
 
@@ -435,14 +436,13 @@
 	<li><strong>Local backup files.</strong> Kept where You saved them until You delete the file.</li>
 	<li><strong>Google Drive backup.</strong> Kept in Your Google Drive until You use Delete Drive backup or delete it in Google Drive.</li>
 	<li><strong>Google tokens.</strong> Kept in the Keychain until You use Disconnect Google, Start fresh, or delete the App.</li>
-	<li><strong>Cloudflare token.</strong> Kept in the Keychain until You use Remove setup, Start fresh, or delete the App. The worker stays in Your Cloudflare account until You delete it there.</li>
 	<li><strong>Room keys.</strong> Kept in the Keychain until You leave or delete the room, use Start fresh, or delete the App.</li>
 	<li><strong>Groups.</strong> Your Groups ID, group keys and messages are kept on Your Device until You delete them, use Delete my Groups ID or Start fresh, or delete the App. Groups settings can keep chat history for one year or 90 days instead. Message servers keep the encrypted data under their own policies.</li>
 	<li><strong>Alert helper.</strong> Your push token is kept until You turn instant alerts off, use Delete my Groups ID or Start fresh, or Apple reports the token is no longer valid. A form's registration is removed when You turn its alerts off or delete the form.</li>
 	<li><strong>Forms on the message servers.</strong> Responses saved on the creator's Device are kept until the creator removes the form, uses Start fresh, or deletes the App. Message servers keep the encrypted form and responses under their own policies.</li>
 	<li><strong>Bible audio links.</strong> Kept on Your Device for up to three days.</li>
 	<li><strong>Songbook key records.</strong> Expire within about 90 days. Standard Cloudflare request logs are kept for a short window under Cloudflare's terms.</li>
-	<li><strong>Live room data.</strong> Kept by the host's own Cloudflare worker for as long as the host keeps it, under the host's control. The App does not copy room data to the Company.</li>
+	<li><strong>Live room data.</strong> For rooms made in version 1.3 or later, the message servers keep the encrypted data under their own policies. For a room another person hosts on the JotSpace website, the host's own worker keeps it for as long as the host keeps it, under the host's control. A worker You deployed with an earlier version stays in Your Cloudflare account until You delete it there. The App does not copy room data to the Company.</li>
 </ul>
 
 <h2>Your Rights and Choices</h2>
@@ -451,11 +451,10 @@
 
 <ul>
 	<li><strong>Access and export.</strong> Settings, then Data &amp; backup, then Export backup writes a JSON file to the location You choose in Files. Notes and agendas can also be exported one at a time.</li>
-	<li><strong>Delete local data.</strong> Settings, then Data &amp; backup, then Start fresh erases downloaded packs, saved data in every app, settings, room keys, and connected accounts from the Device. It does not delete Your Google Drive backup or Your Cloudflare worker.</li>
+	<li><strong>Delete local data.</strong> Settings, then Data &amp; backup, then Start fresh erases downloaded packs, saved data in every app, settings, room keys, and connected accounts from the Device. It does not delete Your Google Drive backup, or a worker You deployed to Your own Cloudflare account with an earlier version.</li>
 	<li><strong>Delete Your Groups ID.</strong> Groups, then settings, then Delete my Groups ID erases Your ID, group keys and messages from the Device and removes it from the alert helper. Copies already sent to others and to the message servers may remain.</li>
 	<li><strong>Permissions.</strong> You can turn camera, microphone, and notification access on or off at any time in iOS Settings. The App keeps working without them.</li>
 	<li><strong>Disconnect Google.</strong> Settings, then Accounts &amp; sharing, then Disconnect Google removes the Google tokens and profile from the Device. Delete Drive backup removes the backup file from Your Drive. You can also revoke the App's access in Your Google Account permissions.</li>
-	<li><strong>Remove Cloudflare.</strong> Settings, then Accounts &amp; sharing, then Remove setup deletes the Cloudflare token and deploy details from the Device. To delete the worker and its data, use the Cloudflare dashboard.</li>
 	<li><strong>Uninstall.</strong> Deleting the App removes its local data from the Device (Apple device backups may still hold a copy until they are replaced).</li>
 </ul>
 
@@ -472,7 +471,7 @@
 <ul>
 	<li>All network requests use HTTPS (and WSS for live rooms).</li>
 	<li>Tokens and room keys are stored in the Keychain with the accessibility level after first unlock, this device only.</li>
-	<li>Groups, Reading Plan group and form data is encrypted on Your Device with standard published methods before it reaches a message server; form answers are encrypted again to the form's creator.</li>
+	<li>Groups, Reading Plan group, live session, quiz, form and locked pack data is encrypted on Your Device with standard published methods before it reaches a message server; form answers are encrypted again to the form's creator.</li>
 	<li>Local data is protected by iOS file protection.</li>
 	<li>Face ID and Touch ID checks use LocalAuthentication; biometric data never leaves the Device.</li>
 	<li>No method of transmission over the Internet or method of electronic storage is completely secure. The App protects data in transit and the tokens on the Device, but it cannot guarantee absolute security.</li>
