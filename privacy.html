@@ -141,9 +141,9 @@
 		</tr>
 		<tr>
 			<td>Locked song pack details (optional)</td>
-			<td>When You lock songs: the key that opens the pack, a fingerprint of its passcode (never the passcode itself), and an owner key. When You unlock a pack someone sent You: the passcode You type, a random device ID, and the name You set in the App if the pack asks for names</td>
-			<td>To let only people with the passcode open the pack, and to show its owner how many phones and who unlocked it</td>
-			<td>Yes, to the pack owner's own Cloudflare worker, once per phone. Visible to the pack owner. Never to the Company.</td>
+			<td>When You lock songs: half of the key that opens the pack (sealed with the passcode), the pack's status and the songs changed by each update, sealed so only phones that have the pack and its passcode can read them. The passcode itself never leaves Your Device. Packs locked before version 1.3 on a Cloudflare worker: the passcode You type, a random device ID, and the name You set in the App if the pack asks for names</td>
+			<td>To let only people with the file and passcode open the pack, and to let the owner update or withdraw it</td>
+			<td>Yes, encrypted, to free public message servers run by others, signed with a key that belongs to the pack owner's phone. Older packs: to the pack owner's own Cloudflare worker or Pages site. Never to the Company.</td>
 		</tr>
 		<tr>
 			<td>Camera (optional, QR scan)</td>
@@ -331,7 +331,11 @@
 	<li><strong>Camera and QR codes.</strong> The camera is used only when You tap a QR scan button. It reads a QR code on Your Device; the camera feed is not recorded, stored, or sent anywhere. You can always enter the code or paste the link by hand.</li>
 </ul>
 
-<p><strong>Locked song packs.</strong> When You lock songs, the key that opens them is stored on Your own Cloudflare worker, never on the Company's. When someone unlocks a pack You sent, their phone sends the passcode, a random device ID and the name they set in the App (if Your pack asks for names) to Your worker, so You can see how many phones and who unlocked it. The Company never receives any of it. When You stop sharing a pack, its key is deleted from Your worker. When You then remove the pack from the App, the App asks Your worker to delete the pack's record, including the list of devices and names that unlocked it.</p>
+<p><strong>Locked song packs.</strong> From version 1.3, a locked pack needs no account. You send the pack file Yourself, for example with the share sheet. Half of its key, sealed with the passcode, and the pack's status and updates are encrypted on Your Device and sent through the free public message servers used by Groups (Section 11). The servers see encrypted data, its time and size, Your IP address and a public key that belongs to Your phone's packs, but cannot read the songs or the key. Phones that have the pack check those servers while Songbook is open. When You withdraw a pack, its key half is replaced with an empty one and phones remove its songs. Packs You made on Your own Cloudflare Pages site move to the message servers the next time Songbook opens with Your Cloudflare token saved; the site is published one last time with a pointer to the new home and without the key.</p>
+
+<p><strong>Protected share.</strong> From version 1.3, a protected share puts the songs, encrypted with a key only the share code carries, on the same message servers for at most 24 hours. The receiver's phone says when it has them, and Your phone then replaces them with empty data. Older share codes still use the sender's own live worker.</p>
+
+<p><strong>Locked song packs made before version 1.3.</strong> For a pack locked on a Cloudflare worker, the key that opens it is stored on Your own Cloudflare worker, never on the Company's. When someone unlocks a pack You sent, their phone sends the passcode, a random device ID and the name they set in the App (if Your pack asks for names) to Your worker, so You can see how many phones and who unlocked it. The Company never receives any of it. When You stop sharing a pack, its key is deleted from Your worker. When You then remove the pack from the App, the App asks Your worker to delete the pack's record, including the list of devices and names that unlocked it.</p>
 
 <p>Cloudflare's handling of Your information is governed by the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a>.</p>
 
