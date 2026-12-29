@@ -206,7 +206,7 @@
 			<td>Yes, encrypted with a key made from the group's code, through the same message servers. Groups made before version 1.3 that have not moved still use the host's own Cloudflare worker (Section 6).</td>
 		</tr>
 		<tr>
-			<td>Instant alerts (optional, off by default)</td>
+			<td>Instant alerts (on by default, You can turn them off)</td>
 			<td>Your Device's push token and the public keys of Your Groups ID and groups</td>
 			<td>To wake Your Device when a message arrives</td>
 			<td>Yes, to the Company's alert helper and to Apple's push service. Each wake-up is sealed; the helper never sees message text, names, or which chat it is about.</td>
@@ -279,7 +279,7 @@
 	<li><strong>Notes.</strong> Notes, folders, tags, templates, and the trash are stored on Your Device. Searching uses a local index.</li>
 	<li><strong>Voice notes.</strong> The App asks for microphone access only when You tap to record. The recording is saved on Your Device, and nothing is sent anywhere. If You decline, everything else keeps working.</li>
 	<li><strong>Locked notes.</strong> A note lock uses Face ID, Touch ID, or Your device passcode through the iOS LocalAuthentication system. The App receives only success or failure. Biometric data stays on the Device.</li>
-	<li><strong>Reminders.</strong> If You allow notifications, the App schedules local notifications on Your Device for note reminders, Event Agenda items, Reading Plan reminders, and prayer journal reminders. Nothing is sent to a server to deliver them. The only push notifications are Groups instant alerts, when You turn them on (Section 11).</li>
+	<li><strong>Reminders.</strong> If You allow notifications, the App schedules local notifications on Your Device for note reminders, Event Agenda items, Reading Plan reminders, and prayer journal reminders. Nothing is sent to a server to deliver them. The only push notifications are Groups instant alerts, while they are on (Section 11).</li>
 	<li><strong>Exports and sharing.</strong> When You export or share a note, an agenda, a quiz result, a form response file, or a verse image, the App hands the file or text to the iOS share sheet, and You choose where it goes. The Company receives nothing.</li>
 </ul>
 
@@ -368,7 +368,7 @@
 	<li><strong>Who can read what.</strong> Friends You accept can read the messages You send them. Members of a group can read what is posted in it, and its hosts can remove posts and people. Disappearing messages are removed from the phones in the chat when their time is up.</li>
 	<li><strong>Reading Plan groups.</strong> Your name in the group, the plan and the days You mark read are encrypted with a key made from the group's code and sent through the same message servers. Anyone with the code can read them, and when the host keeps progress private, only the host can read Yours.</li>
 	<li><strong>Link previews.</strong> When You send a link, Your Device fetches the page to show its title and picture with the message, so that site sees Your IP address. You can turn link previews off in Groups settings.</li>
-	<li><strong>Instant alerts.</strong> Off by default. When You turn them on, the App sends Your Device's push token and the public keys of Your Groups ID and groups to the Company's alert helper, a small server that wakes Your Device through Apple's push service when a message arrives. Each wake-up is sealed: the helper never sees message text, names, or which chat or group it is about. The helper keeps only the push tokens, the keys it watches, and when each device signed up. Turning instant alerts off, Delete my Groups ID, or Start fresh removes Your device from the helper.</li>
+	<li><strong>Instant alerts.</strong> On by default once You use Groups; You can turn them off in Groups settings. While they are on, the App sends Your Device's push token and the public keys of Your Groups ID and groups to the Company's alert helper, a small server that wakes Your Device through Apple's push service when a message arrives. Each wake-up is sealed: the helper never sees message text, names, or which chat or group it is about. The helper keeps only the push tokens, the keys it watches, and when each device signed up. Turning instant alerts off, Delete my Groups ID, or Start fresh removes Your device from the helper.</li>
 	<li><strong>Safety.</strong> You can report a message, post, or person to the group's hosts, and also to the Company by email. An email report contains the reason, the scrambled fingerprints (SHA-256 hashes) of what You report, and anything You choose to write. To act on reports, the Company publishes a list of hidden people and posts at <code>https://jotspace.github.io/moderation/groups-hidden.json</code>. It holds only those fingerprints, never names or text. Your Device downloads it from time to time from GitHub, which sees standard request data such as Your IP address.</li>
 	<li><strong>Deleting.</strong> Delete my Groups ID leaves Your groups and erases Your ID, group keys and messages from Your Device. It cannot delete what You already sent: copies on other people's devices and on the message servers may remain.</li>
 </ul>
@@ -393,7 +393,7 @@
 	<li><strong>Cloudflare, Inc.</strong> Hosts the content servers (<code>jotly-*.pages.dev</code> and <code>jotspace.ca</code>) and receives standard request logs. It receives API requests when You deploy Your live worker with Your own token. It runs the host's live worker when You host or join a live room.</li>
 	<li><strong>Audio and photo sources.</strong> openbible.com, the Bible Brain audio service, and Wikimedia each receive the request needed to send You the audio or photo, including Your IP address, under their own policies.</li>
 	<li><strong>Message servers.</strong> Free public servers run by others carry Groups and Reading Plan group data, encrypted so they cannot read it (Section 11). They act under their own terms.</li>
-	<li><strong>The alert helper and Apple.</strong> If You turn on instant alerts, the Company's alert helper, hosted on Oracle Cloud, receives Your push token and the public keys it watches, and Apple's push service delivers the wake-up. Neither sees what You write.</li>
+	<li><strong>The alert helper and Apple.</strong> While instant alerts are on, the Company's alert helper, hosted on Oracle Cloud, receives Your push token and the public keys it watches, and Apple's push service delivers the wake-up. Neither sees what You write.</li>
 	<li><strong>GitHub.</strong> Hosts the moderation list Your Device downloads when You use Groups, and this policy.</li>
 	<li><strong>Your host.</strong> When You join a live room, the host's Cloudflare worker receives the name You type, Your random member or device ID, and the answers, responses, or progress that the room is for, and the host controls the room.</li>
 </ul>
